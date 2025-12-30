@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <main class="h-dvh grid grid-cols-1 md:grid-cols-1 gap-5 p-3">
+        <section class=" grid place-items-center">
+            <form class="border flex flex-col w-[400px] p-2 gap-5 ">
+                <h1 class="text-2xl text-center font-bold">REGISTER</h1>
+                <div>
+                    <input type="text" class="w-full h-10 px-2 outline" placeholder="User Name" name="name">
+                </div>
+                 <div>
+                    <input type="text" class="w-full h-10 px-2 outline" placeholder="Roll no" name="roll no">
+                </div>
+                 <div>
+                    <input type="text" class="w-full h-10 px-2 outline" placeholder="EMAIL" name="email">
+                </div>
+                 <div>
+                    <input type="tel" class="w-full h-10 px-2 outline" placeholder="Phone No" name="phone">
+                </div>
+                 <div>
+                    <input type="radio" name="gender" value="male">
+                    <label for="">MALE</label>
+                    <input type="radio" name="gender" value="FEMALE">
+                    <label for="">FEMALE</label>
+
+                 </div>
+                 <div>
+                    <button class="w-full outline text-sky-900 h-10 hover:bg-sky-700 hover:text-white cursor-pointer">submit</button>
+                 </div>
+            </form>
+        </section>
+        <section class=" h-[45vh] overflow-y-auto">
+            <ul class="p-2">
+              
+
+
+
+            </ul>
+        </section>
+    </main>
+    <script>
+
+        const form=document.querySelector("form")
+        const ul=document.querySelector("ul")
+        let arr=JSON.parse(localStorage.getItem("user")) || [];
+        let editid=null;
+
+        form.addEventListener("submit",(e)=>{
+            e.preventDefault();
+
+            const newform=new FormData(form);
+            const obj={};
+
+            for(let[key,value]of newform.entries()){
+                obj[key]=value;
+
+
+          
+
+            }
+            if(editid !== null){
+                arr=arr.map((list)=>
+            list.id===editid?{...list,...obj}:list
+            
+        
+        )
+        editid==null
+
+            }
+            
+            else{
+                obj.id=arr.length+1;
+                arr.push(obj);
+
+            }
+
+            
+
+            rendertask(arr)
+            localStorage.setItem("user",JSON.stringify(arr));
+            form.reset()
+
+
+
+        })
+        function rendertask(arr){
+            ul.innerHTML=`${arr.map((list,idx)=>` <li class="flex items-center gap-5">
+                     <div>${idx + 1}</div>
+                     <div class="flex-1">${list.name}</div>
+                     <div>
+                         <button onclick="handleEdit(${list.id})" class=" outline text-cyan-600 hover:bg-cyan-600 hover:text-white px-4">Edit</button>
+                     </div>
+                     <div>
+                        <button onclick="handledelete(${list.id})" class="outline text-orange-600 hover:bg-red-600 hover:text-white px-4">Delete</button>
+                     </div>
+                </li>
+            `
+        ).join("")}`;
+
+        }
+
+        function handleEdit(id){
+            const listfound=arr.find((list)=>list.id==id)
+
+            console.log(listfound)
+            const allinputs=document.querySelectorAll("input")
+
+            allinputs.forEach((input)=>{
+                const inputname=input.name
+
+                input.value=listfound[inputname]
+
+
+            })
+            editid=id;
+
+            
+
+        }
+
+        function handledelete(id){
+            arr=arr.filter((list)=>list.id!=id);
+            rendertask(arr);
+            localStorage.setItem("user",JSON.stringify(arr));
+        }
+
+
+
+        
+
+        
+        
+        
+        
+
+
+
+    </script>
+</body>
+</html>
